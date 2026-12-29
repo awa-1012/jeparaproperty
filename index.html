@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jepara Properti - portal pencarian rumah, tanah, ruko, dan properti di Kabupaten Jepara.">
+<meta name="theme-color" content="#173f35">
+<title>Jepara Properti | Temukan Properti di Jepara</title>
+<style>
+:root{--green:#173f35;--green2:#245747;--gold:#d9b978;--ink:#17231f;--muted:#6d7b75;--paper:#f6f7f4;--line:#e5e9e5;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.container{width:min(1120px,calc(100% - 40px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.5px;color:var(--green);font-size:19px}.brand-mark{width:40px;height:40px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:var(--gold);font-size:22px}.navlinks{display:flex;gap:26px;align-items:center;font-size:14px;color:#43534c}.navlinks a:hover{color:var(--green)}.nav-cta,.btn{border:0;border-radius:9px;background:var(--green);color:#fff;padding:12px 17px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.nav-cta:hover,.btn:hover{background:var(--green2)}.menu{display:none;background:none;border:0;font-size:25px}
+.hero{background:linear-gradient(110deg,rgba(15,48,39,.94),rgba(24,65,53,.78)),url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85') center/cover;color:#fff;padding:86px 0 72px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-1.8px;max-width:680px;margin:17px 0}.hero p{color:#e1e9e4;max-width:570px;line-height:1.7;font-size:16px}.searchbox{margin-top:32px;background:#fff;border-radius:14px;padding:14px;display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:10px;box-shadow:0 18px 45px #071e1740}.field{display:flex;flex-direction:column;gap:6px;padding:4px 9px}.field label{font-size:11px;font-weight:800;color:#7b8982;text-transform:uppercase;letter-spacing:.7px}.field input,.field select{border:0;outline:0;background:transparent;color:var(--ink);width:100%;min-width:0;padding:3px 0}.searchbox .btn{padding:14px 23px}
+.section{padding:70px 0}.section.soft{background:var(--paper)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:27px}.section h2{font-size:clamp(26px,3vw,35px);letter-spacing:-1px;margin:8px 0}.sub{color:var(--muted);line-height:1.65;margin:0}.kicker{color:#8c7040;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.cat{border:1px solid var(--line);border-radius:13px;padding:20px;background:#fff;display:flex;align-items:center;gap:13px;transition:.2s}.cat:hover{transform:translateY(-3px);border-color:#b6c8bd}.cat-icon{width:45px;height:45px;border-radius:12px;background:#edf3ee;display:grid;place-items:center;font-size:22px}.cat strong{display:block;font-size:15px}.cat small{color:var(--muted);font-size:12px}
+.listings{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #142c1c12}.photo{height:205px;position:relative;background:#e8eee9;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block}.tag{position:absolute;top:13px;left:13px;background:#fff;color:var(--green);border-radius:6px;padding:6px 9px;font-size:11px;font-weight:800}.cardbody{padding:17px}.price{font-size:20px;font-weight:850;color:var(--green);margin-bottom:7px}.card h3{font-size:16px;margin:0 0 7px}.location{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}.specs{display:flex;gap:15px;border-top:1px solid var(--line);margin-top:15px;padding-top:13px;color:#53635b;font-size:12px}.card-actions{display:flex;gap:8px;margin-top:15px}.card-actions button{flex:1;border:1px solid var(--green);border-radius:8px;background:#fff;color:var(--green);padding:10px;font-weight:700;cursor:pointer}.card-actions button.primary{background:var(--green);color:#fff}
+.empty{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);border:1px dashed #cbd5ce;border-radius:12px}
+.cta{background:var(--green);color:#fff;border-radius:18px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta h2{margin:0 0 9px}.cta p{margin:0;color:#d7e4dc;line-height:1.6}.btn.gold{background:var(--gold);color:#1b2b23}.btn.gold:hover{background:#e6ca91}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px}.stepnum{color:#b18b4d;font-size:12px;font-weight:900;letter-spacing:1px}.step h3{margin:10px 0 7px}.step p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+footer{background:#102e26;color:#e9f0eb;padding:48px 0 22px}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}.footbrand{font-size:20px;font-weight:850}.foottext{color:#b9c9c0;line-height:1.7;font-size:14px;max-width:390px}.foothead{font-weight:800;margin-bottom:13px}.footlinks{display:grid;gap:10px;color:#c2d0c8;font-size:14px}.copyright{border-top:1px solid #ffffff24;margin-top:35px;padding-top:18px;color:#aebeb5;font-size:12px;display:flex;justify-content:space-between;gap:15px}
+.disclaimer{font-size:11px;color:#87958d;margin-top:18px;line-height:1.5}
+.modal{display:none;position:fixed;inset:0;background:#071a14b8;z-index:30;padding:20px;overflow:auto}.modal.show{display:grid;place-items:center}.modalbox{background:#fff;border-radius:16px;max-width:580px;width:100%;padding:25px;position:relative}.close{position:absolute;right:16px;top:12px;border:0;background:#edf2ee;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}.modalbox h2{margin:0 40px 12px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid .field{border:1px solid var(--line);border-radius:8px;padding:10px}.formgrid .wide{grid-column:1/-1}.formgrid textarea{border:0;outline:0;resize:vertical;min-height:75px}.note{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:800px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}.searchbox{grid-template-columns:1fr 1fr}.searchbox .btn{grid-column:1/-1}.categories{grid-template-columns:1fr 1fr}.listings{grid-template-columns:1fr 1fr}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:540px){.container{width:min(100% - 30px,1120px)}.hero{padding:65px 0 50px}.searchbox{grid-template-columns:1fr}.searchbox .btn{grid-column:auto}.section{padding:52px 0}.section-head{align-items:flex-start;flex-direction:column}.categories{gap:9px}.cat{padding:13px 10px;gap:9px}.cat-icon{width:38px;height:38px}.cat strong{font-size:13px}.listings{grid-template-columns:1fr}.photo{height:220px}.cta{padding:25px;align-items:flex-start;flex-direction:column}.steps{grid-template-columns:1fr}.footgrid{grid-template-columns:1fr}.footgrid>div:first-child{grid-column:auto}.copyright{flex-direction:column}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+  <a class="brand" href="#"><span class="brand-mark">⌂</span><span>JEPARA PROPERTI<small style="display:block;font-size:9px;letter-spacing:1.5px;color:#8a9a91;font-weight:700">TEMUKAN TEMPAT PULANG</small></span></a>
+  <nav class="navlinks" id="navlinks"><a href="#properti">Cari Properti</a><a href="#kategori">Kategori</a><a href="#cara">Cara Kerja</a><a href="#tentang">Tentang</a></nav>
+  <a class="nav-cta" href="#titip">Titip Jual Properti</a><button class="menu" id="menu" aria-label="Buka menu">☰</button>
+</div></header>
+<main>
+<section class="hero"><div class="container">
+  <div class="eyebrow">Portal properti Kabupaten Jepara</div>
+  <h1>Temukan properti yang tepat, di kota yang dekat.</h1>
+  <p>Jelajahi rumah, tanah, ruko, dan perumahan di Jepara. Temukan pilihan properti dan hubungi pemasarnya secara langsung.</p>
+  <div class="searchbox" id="searchbox">
+    <div class="field"><label>Kata kunci</label><input id="keyword" placeholder="Contoh: rumah minimalis"></div>
+    <div class="field"><label>Lokasi</label><select id="location"><option value="">Semua wilayah</option><option>Jepara</option><option>Tahunan</option><option>Bangsri</option><option>Pecangaan</option><option>Mlonggo</option><option>Kedung</option><option>Mayong</option><option>Welahan</option><option>Kalinyamatan</option><option>Keling</option><option>Donorojo</option><option> lainnya</option></select></div>
+    <div class="field"><label>Jenis properti</label><select id="type"><option value="">Semua jenis</option><option>Rumah</option><option>Tanah</option><option>Ruko</option><option>Perumahan</option><option>Villa</option></select></div>
+    <button class="btn" id="searchBtn">Cari Properti →</button>
+  </div>
+</div></section>
+<section class="section" id="kategori"><div class="container">
+  <div class="section-head"><div><div class="kicker">Jelajahi kategori</div><h2>Properti sesuai kebutuhanmu</h2><p class="sub">Mulai pencarian dari jenis properti yang kamu inginkan.</p></div></div>
+  <div class="categories">
+    <a class="cat" href="#properti" data-cat="Rumah"><span class="cat-icon">⌂</span><span><strong>Rumah</strong><small>Rumah baru & second</small></span></a>
+    <a class="cat" href="#properti" data-cat="Tanah"><span class="cat-icon">▧</span><span><strong>Tanah</strong><small>Kavling & investasi</small></span></a>
+    <a class="cat" href="#properti" data-cat="Ruko"><span class="cat-icon">▤</span><span><strong>Ruko</strong><small>Tempat usaha</small></span></a>
+    <a class="cat" href="#properti" data-cat="Perumahan"><span class="cat-icon">⌂</span><span><strong>Perumahan</strong><small>Proyek developer</small></span></a>
+  </div>
+</div></section>
+<section class="section soft" id="properti"><div class="container">
+  <div class="section-head"><div><div class="kicker">Pilihan properti</div><h2>Listing terbaru</h2><p class="sub">Contoh tampilan katalog. Ganti data demo dengan listing yang sudah diverifikasi.</p></div><span class="sub" id="resultCount">3 properti</span></div>
+  <div class="listings" id="listings"></div>
+  <p class="disclaimer">Catatan: Listing pada versi awal ini adalah contoh/demo desain, bukan penawaran properti nyata. Pastikan harga, lokasi, status kepemilikan, foto, dan kontak diverifikasi sebelum dipublikasikan.</p>
+</div></section>
+<section class="section" id="titip"><div class="container"><div class="cta"><div><div class="eyebrow">Punya properti di Jepara?</div><h2>Ingin menjual atau menyewakan properti?</h2><p>Titipkan informasi properti Anda. Tim Jepara Properti akan menghubungi untuk verifikasi dan pembahasan pemasaran.</p></div><button class="btn gold" id="openForm">Titipkan Properti →</button></div></div></section>
+<section class="section soft" id="cara"><div class="container"><div class="section-head"><div><div class="kicker">Mudah dan praktis</div><h2>Cara menggunakan Jepara Properti</h2></div></div><div class="steps">
+  <div class="step"><div class="stepnum">LANGKAH 01</div><h3>Cari properti</h3><p>Gunakan pencarian dan filter untuk menemukan rumah, tanah, atau ruko di wilayah Jepara.</p></div>
+  <div class="step"><div class="stepnum">LANGKAH 02</div><h3>Lihat informasi</h3><p>Pelajari foto, harga, lokasi, dan spesifikasi properti yang ditampilkan.</p></div>
+  <div class="step"><div class="stepnum">LANGKAH 03</div><h3>Hubungi pemasaran</h3><p>Tanyakan detail, jadwalkan survei, dan lakukan pengecekan dokumen sebelum transaksi.</p></div>
+</div></div></section>
+<section class="section" id="tentang"><div class="container" style="max-width:800px"><div class="kicker">Tentang kami</div><h2>Partner pencarian properti di Jepara.</h2><p class="sub">Jepara Properti adalah konsep portal informasi dan pemasaran properti lokal yang membantu masyarakat menemukan pilihan rumah, tanah, ruko, dan proyek perumahan di Kabupaten Jepara. Kami ingin mempertemukan pencari properti dengan pemilik, agen, dan developer secara lebih mudah dan transparan.</p></div></section>
+</main>
+<footer><div class="container"><div class="footgrid">
+  <div><div class="footbrand">⌂ JEPARA PROPERTI</div><p class="foottext">Portal informasi dan pemasaran properti Kabupaten Jepara. Temukan pilihan properti, perluas peluang, dan mulai dari sini.</p></div>
+  <div><div class="foothead">Jelajahi</div><div class="footlinks"><a href="#properti">Rumah dijual</a><a href="#properti">Tanah dijual</a><a href="#properti">Ruko</a><a href="#properti">Perumahan</a></div></div>
+  <div><div class="foothead">Hubungi</div><div class="footlinks"><a id="footerWA" href="#">WhatsApp admin</a><a href="#titip">Titip jual properti</a><a href="#tentang">Tentang kami</a></div></div>
+</div><div class="copyright"><span>© <span id="year"></span> Jepara Properti. Hak cipta dilindungi.</span><span>Informasi properti wajib diverifikasi sebelum transaksi.</span></div></div></footer>
+<div class="modal" id="formModal"><div class="modalbox"><button class="close" id="closeForm" aria-label="Tutup">×</button><div class="kicker">Formulir titip properti</div><h2>Pasarkan properti Anda</h2><p class="note">Isi data awal berikut. Tombol kirim akan membuka WhatsApp dengan pesan yang sudah disiapkan.</p>
+<form id="propertyForm"><div class="formgrid">
+<div class="field"><label>Nama pemilik</label><input required id="owner" placeholder="Nama Anda"></div>
+<div class="field"><label>Nomor WhatsApp</label><input required id="ownerPhone" placeholder="08xxxxxxxxxx"></div>
+<div class="field"><label>Jenis properti</label><select id="ownerType"><option>Rumah</option><option>Tanah</option><option>Ruko</option><option>Perumahan</option><option>Villa</option></select></div>
+<div class="field"><label>Lokasi / kecamatan</label><input required id="ownerLocation" placeholder="Contoh: Tahunan"></div>
+<div class="field"><label>Harga yang diharapkan</label><input id="ownerPrice" placeholder="Contoh: Rp350.000.000"></div>
+<div class="field"><label>Status</label><select id="ownerStatus"><option>Dijual</option><option>Disewakan</option></select></div>
+<div class="field wide"><label>Deskripsi singkat</label><textarea id="ownerDesc" placeholder="Luas tanah/bangunan, jumlah kamar, akses jalan, dan informasi lainnya"></textarea></div>
+<div class="wide"><button class="btn" style="width:100%" type="submit">Kirim melalui WhatsApp</button></div>
+</div></form></div></div>
+<script>
+/* PENGATURAN WEBSITE: ganti nomor di bawah dengan nomor WhatsApp admin.
+   Format: kode negara + nomor, tanpa tanda +, spasi, atau angka 0 di depan.
+   Contoh nomor Indonesia: 6281234567890 */
+const ADMIN_WA = "6281234567890";
+const properties = [
+ {id:1,title:"Rumah Minimalis Modern",type:"Rumah",location:"Jepara",price:"Rp 350 juta",priceNum:350000000,bed:3,bath:2,land:"90 m²",image:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",desc:"Contoh listing rumah minimalis modern. Silakan ganti foto, harga, lokasi, dan spesifikasi dengan data properti yang benar."},
+ {id:2,title:"Tanah Kavling Strategis",type:"Tanah",location:"Tahunan",price:"Rp 150 juta",priceNum:150000000,bed:null,bath:null,land:"120 m²",image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",desc:"Contoh listing tanah kavling. Pastikan luas, akses, status sertifikat, dan titik lokasi telah diperiksa."},
+ {id:3,title:"Perumahan Keluarga",type:"Perumahan",location:"Bangsri",price:"Rp 300 jutaan",priceNum:300000000,bed:2,bath:1,land:"90 m²",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",desc:"Contoh listing perumahan. Ganti dengan nama proyek, developer, spesifikasi unit, dan ketersediaan terbaru."}
+];
+const listings=document.getElementById("listings");
+function waLink(message){return "https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent(message)}
+function render(items){
+ document.getElementById("resultCount").textContent=items.length+" properti";
+ listings.innerHTML="";
+ if(!items.length){listings.innerHTML='<div class="empty">Belum ada properti yang cocok. Coba ubah kata kunci atau filter lokasi.</div>';return}
+ items.forEach(p=>{
+  const card=document.createElement("article");card.className="card";
+  card.innerHTML=`<div class="photo"><img src="${p.image}" alt="${p.title}" loading="lazy"><span class="tag">${p.type}</span></div><div class="cardbody"><div class="price">${p.price}</div><h3>${p.title}</h3><div class="location">⌖ ${p.location}, Jepara</div><div class="specs">${p.bed?`<span>🛏 ${p.bed} KT</span>`:""}${p.bath?`<span>▣ ${p.bath} KM</span>`:""}<span>▱ ${p.land}</span></div><div class="card-actions"><button onclick="detail(${p.id})">Detail</button><button class="primary" onclick="contact(${p.id})">Tanya via WA</button></div></div>`;
+  listings.appendChild(card);
+ });
+}
+function detail(id){const p=properties.find(x=>x.id===id);alert(p.title+"\\n"+p.type+" • "+p.location+", Jepara\\n"+p.price+"\\n"+p.desc)}
+function contact(id){const p=properties.find(x=>x.id===id);window.open(waLink("Halo Jepara Properti, saya tertarik dengan "+p.title+" di "+p.location+". Mohon informasi lebih lanjut."),"_blank")}
+function search(){
+ const q=document.getElementById("keyword").value.toLowerCase(),loc=document.getElementById("location").value,type=document.getElementById("type").value;
+ render(properties.filter(p=>(!q||(p.title+" "+p.type+" "+p.location).toLowerCase().includes(q))&&(!loc||p.location===loc)&&(!type||p.type===type)));
+}
+document.getElementById("searchBtn").addEventListener("click",search);
+document.getElementById("keyword").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
+document.querySelectorAll("[data-cat]").forEach(a=>a.addEventListener("click",()=>{document.getElementById("type").value=a.dataset.cat;search()}));
+const modal=document.getElementById("formModal");
+document.getElementById("openForm").onclick=()=>modal.classList.add("show");
+document.getElementById("closeForm").onclick=()=>modal.classList.remove("show");
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
+document.getElementById("propertyForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const msg=`Halo Jepara Properti, saya ingin menitipkan properti.\\nNama: ${owner.value}\\nWhatsApp pemilik: ${ownerPhone.value}\\nJenis: ${ownerType.value}\\nLokasi: ${ownerLocation.value}\\nHarga: ${ownerPrice.value}\\nStatus: ${ownerStatus.value}\\nDeskripsi: ${ownerDesc.value}`;
+ window.open(waLink(msg),"_blank");
+});
+document.getElementById("footerWA").href=waLink("Halo Jepara Properti, saya ingin bertanya tentang listing properti.");
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("menu").onclick=()=>document.getElementById("navlinks").classList.toggle("open");
+render(properties);
+</script>
+</body>
+</html>
